@@ -491,9 +491,9 @@ measure(); draw();
 // A clock moves everything. The tip of the trace follows the middle of the screen while you scroll, up to a top speed,
 // and creeps on very slowly when you stop. Scrolling up pulls it back the same way. Nothing on the page is measured while
 // it moves: sizes are read once, and each frame touches only the parts that are changing, so fast monitors keep up.
-const SLOW = 40, FAST = 1600, LOOPS = '.strip, .fly, .head, .beam, .dot, .spin', MOVES = '.dr, .sh, .pop, .far, .gauge, .car, .seg', STEP = 4;
+const SLOW = 40, CALM = 600, LOOPS = '.strip, .fly, .head, .beam, .dot, .spin', MOVES = '.dr, .sh, .pop, .far, .gauge, .car, .seg', STEP = 4;
 const line = { home: 480 }; // px down each page
-let last = 0, was = 0, back = false, push = 0, parked = '';
+let last = 0, was = 0, back = false, push = 0, going = 0, parked = '';
 let secs = [], rails = [], loops = [], apart = null, view = 0, full = 0;
 function measure() {
 const top = site.scrollTop, spot = (el) => ({ el, top: el.getBoundingClientRect().top / z + top, h: el.offsetHeight });
@@ -509,21 +509,22 @@ if (el.matches(LOOPS)) loops.push({ anim, s, a: num('--a', -400) });
 else if (el.matches(MOVES)) s.moves.push({ anim, a: num('--a', 0), b: num('--b', 600), t: -1 });
 }
 }
-// Where the tip really is: for every few px of the line, its height in the section and how many px of trace that step draws.
+// Where the tip really is: for every few px of the line, its height in the section, how many px of trace that step draws, and the total so far.
 function route(s) {
 const art = s.querySelector('.art'), h = s.offsetHeight, rows = [];
 if (!art || document.body.clientWidth < 900) return null;
 const runs = [...art.querySelectorAll('.dr')].map((e) => { const len = e.getTotalLength(), a = +e.style.getPropertyValue('--a'), b = +e.style.getPropertyValue('--b'); return { a, b, at: (t) => e.getPointAtLength(len * t) }; }).sort((m, n) => m.a - n.a);
 if (!runs.length) return null;
-let low = 0, old;
+let low = 0, sum = 0, old;
 for (let p = 0; p <= h; p += STEP) {
 const k = runs.findLastIndex((r) => r.a <= p), r = runs[k], next = runs[k + 1], mix = (m, n, t) => ({ x: m.x + (n.x - m.x) * t, y: m.y + (n.y - m.y) * t });
 let q;
 if (!r) q = runs[0].at(0);
 else if (p <= r.b) q = r.at((p - r.a) / (r.b - r.a));
 else { const e = r.at(1); q = next ? mix(e, next.at(0), (p - r.b) / (next.a - r.b)) : mix(e, { x: e.x, y: h }, (p - r.b) / Math.max(1, h - r.b)); }
-low = Math.max(low, q.y); rows.push([low, old ? Math.hypot(q.x - old.x, q.y - old.y) / STEP : 1]); old = q;
+low = Math.max(low, q.y); const d = old ? Math.hypot(q.x - old.x, q.y - old.y) : 0; sum += Math.max(STEP, d); rows.push([low, d / STEP || 1, sum]); old = q;
 }
+for (let i = 0, from = 0; i <= rows.length; i++) if (!(rows[i]?.[1] > 2.5)) { for (let k = from; k < i; k++) rows[k].push(from * STEP, i * STEP); from = i + 1; } // where each winding stretch starts and ends
 return rows;
 }
 function aim(y) { // how far the line must be for its tip to sit at this height
@@ -536,6 +537,15 @@ return s.top + Math.min(s.h, lo * STEP);
 function pace(at) { // px of trace per px of line here, so the creep looks equally slow on long sideways runs
 const s = secs.find((s) => at >= s.top && at < s.top + s.h);
 return Math.max(1, s?.route?.[Math.floor((at - s.top) / STEP)]?.[1] || 1);
+}
+function drawn(at) { // total px of trace drawn once the line is here
+let sum = 0;
+for (const s of secs) {
+if (at < s.top) break;
+const in_ = Math.min(s.h, at - s.top), k = Math.min((s.route?.length || 1) - 1, Math.floor(in_ / STEP));
+sum += s.route ? s.route[k][2] + (in_ - k * STEP) * Math.max(1, s.route[k][1]) : in_;
+}
+return secs.length ? sum : at;
 }
 function draw() {
 const at = line[page.id] || 0;
@@ -554,10 +564,17 @@ const speed = Math.abs(top - was) / dt; if (top !== was) back = top < was; was =
 push += (Math.min(730, speed) - push) * Math.min(1, dt * (speed > push ? 8 : 2)); // hurries quickly, settles gently
 const hurry = 1 + push / 730 * 3, seen = (s, part) => s.top + s.h > top && s.top < top + view * part;
 const old = line[page.id] || 0, end = Math.max(0, 1 - (full - view - top) / 500); // near the end of a page it runs on to the finish
-const mid = .5 + end * .5, rest = Math.max(.72, .95 - top / 400, mid), want = Math.max(page.id === 'home' ? 480 : 0, aim(top + view * mid)), stop = aim(top + view * rest), slow = SLOW / pace(old);
-const v = old < want ? Math.max(slow, Math.min(FAST, (want - old) * 7)) : slow;
-if (back && old > want) line[page.id] = Math.min(aim(top + view * .95), Math.max(want, old - Math.min(FAST, (old - want) * 7 + SLOW) * dt));
-else if (old < stop) line[page.id] = Math.max(aim(top + view * .1), Math.min(stop, old + v * dt));
+const mid = .5 + end * .5, rest = Math.max(.72, .95 - top / 400, mid), aimed = aim(top + view * mid), stop = aim(top + view * rest), slow = SLOW / pace(old);
+// Speed is counted along the trace itself, so a coil or a row of bits is drawn at the same pace as a straight run.
+// While you scroll, a winding stretch that has been started is drawn through at one pace instead of in bursts.
+const s = secs.find((s) => old >= s.top && old < s.top + s.h), coil = push > 40 && s?.route?.[Math.floor((old - s.top) / STEP)];
+const goal = !coil || !(coil[4] > 0) ? aimed : back ? Math.min(aimed, s.top + coil[3]) : Math.max(aimed, s.top + coil[4]);
+const want = Math.max(page.id === 'home' ? 480 : 0, goal);
+const left = Math.abs(drawn(want) - drawn(old)); // still to draw or pull back
+going += (Math.min(CALM + push * 1.3, SLOW + left * 5) - going) * Math.min(1, dt * 7);
+const v = Math.min(going, SLOW + left * 5) / pace(old) * dt;
+if (back && old > want) line[page.id] = Math.min(aim(top + view * .95), Math.max(want, old - v));
+else if (old < stop) line[page.id] = Math.max(aim(top + view * .1), Math.min(stop, old + (old < want ? v : slow * dt)));
 if (old !== line[page.id] || top + ' ' + page.id !== parked) { parked = top + ' ' + page.id; draw(); }
 if (old <= want) back = false;
 const rate = Math.round(hurry * 2) / 2;
