@@ -41,7 +41,7 @@ em{font-style:normal;color:var(--ink);font-weight:600;padding-bottom:2px;backgro
 .facts{position:absolute;margin:0;display:grid;grid-template-columns:140px minmax(0,1fr);font-size:18px;border-top:3px solid var(--cu)}.facts dt,.facts dd{margin:0;padding:11px 0;border-bottom:1px solid var(--partline)}.facts dt{color:var(--cutext);font-weight:600}
 .in>.frame img{height:var(--ph,auto);object-fit:cover}.num::after{content:" RPM";font-size:0}.only-phone{display:none}
 @media(prefers-reduced-motion:no-preference){.strip{animation:strip 16s steps(48) infinite}
-.dr,.sh,.pop,.far,.gauge,.car,.seg{animation:draw 1s linear both paused;animation-delay:calc((var(--a,0) - var(--p,0))*1s/(var(--b,600) - var(--a,0)))}
+.dr,.sh,.pop,.far,.gauge,.car,.seg{animation:draw 1s linear both paused}
 .sh{animation-name:show}.pop{animation-name:pop}.far{--a:-260;--b:1460;animation-name:far}
 .fly,.head,.beam{animation:fly 11s linear infinite alternate}.head{animation-name:head}.beam{animation-name:beam}.dot{animation:orbit 9s linear infinite}.spin{animation:spin 5s linear infinite}.gauge{animation-name:strip;animation-timing-function:steps(24);--a:150;--b:620}.car{animation-name:car}.num{animation:num 2s ease-out both paused}.num.lit{animation-play-state:running}.num span{font-size:0}.num::after{counter-reset:k var(--k);content:counter(k) ",000";font-size:150px}
 .s0a{animation-name:s0a}.s0b{animation-name:s0b}.s0c{animation-name:s0c}.s0d{animation-name:s0d}.s0e{animation-name:s0e}.s0f{animation-name:s0f}.s0g{animation-name:s0g}.s1a{animation-name:s1a}.s1b{animation-name:s1b}.s1c{animation-name:s1c}.s1d{animation-name:s1d}.s1e{animation-name:s1e}.s1f{animation-name:s1f}.s1g{animation-name:s1g}.s2a{animation-name:s2a}.s2b{animation-name:s2b}.s2c{animation-name:s2c}.s2d{animation-name:s2d}.s2e{animation-name:s2e}.s2f{animation-name:s2f}.s2g{animation-name:s2g}.s3a{animation-name:s3a}.s3b{animation-name:s3b}.s3c{animation-name:s3c}.s3d{animation-name:s3d}.s3e{animation-name:s3e}.s3f{animation-name:s3f}.s3g{animation-name:s3g}
@@ -68,7 +68,7 @@ em{font-style:normal;color:var(--ink);font-weight:600;padding-bottom:2px;backgro
 .spec{margin:0;border-top:3px solid var(--cu);font-size:18px;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr)}.spec dt,.spec dd{margin:0;padding:13px 0;border-bottom:1px solid var(--partline)}.spec dt{color:var(--cutext);font-weight:600}.spec dd u{text-decoration:none;color:var(--cu2)}
 .btn{min-height:48px;padding:0 20px;border:2px solid var(--cu);border-radius:5px;background:none;color:var(--ink);font:600 18px/1 Geist,"Helvetica Neue",Arial,sans-serif;cursor:pointer}.btn:hover{background:var(--cu);color:#013230}
 .next{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;padding:40px 0 70px}.next::before{content:"";position:absolute;left:-60px;top:51px;box-sizing:border-box;width:30px;height:30px;border-radius:6px;background:var(--cu)}.wrap svg text{font-family:inherit}
-@media(prefers-reduced-motion:no-preference){.rail i{transform:scaleY(var(--p,1))}}
+
 @container (max-width:899px){.wrap{padding:0 18px 0 46px}.rail{left:12px;width:8px}.rail i{width:8px}.part::before{left:-43px;width:26px;height:26px;border-width:8px}.two,.three,.next{grid-template-columns:minmax(0,1fr)}.pic{max-width:520px}.next::before{left:-43px;width:26px;height:26px}.wrap.last .rail{bottom:178px}.flow{grid-template-columns:minmax(0,1fr)}.flow>svg{width:110px!important;margin:0 auto;transform:rotate(90deg)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:18px}.spec{grid-template-columns:minmax(0,1fr)}.spec dt{border:0;padding-bottom:0}.spec dd{padding-top:3px}}
 .step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}@container (max-width:899px){.step{grid-template-columns:minmax(0,1fr)}}.hit{position:absolute;top:0;height:100%;padding:12px 0 0;border:0;background:none;color:var(--mark);font:600 14px/1 Geist,Arial,sans-serif;cursor:pointer;display:flex;justify-content:center;white-space:nowrap}.hit:hover{background:#ffffff12}
 </style>
@@ -86,7 +86,7 @@ em{font-style:normal;color:var(--ink);font-weight:600;padding-bottom:2px;backgro
 .spec{margin:0;border-top:3px solid var(--cu);font-size:18px;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr)}.spec dt,.spec dd{margin:0;padding:13px 0;border-bottom:1px solid var(--partline)}.spec dt{color:var(--cutext);font-weight:600}.spec dd u{text-decoration:none;color:var(--cu2)}
 .btn{min-height:48px;padding:0 20px;border:2px solid var(--cu);border-radius:5px;background:none;color:var(--ink);font:600 18px/1 Geist,"Helvetica Neue",Arial,sans-serif;cursor:pointer}.btn:hover{background:var(--cu);color:#013230}
 .next{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;padding:40px 0 70px}.next::before{content:"";position:absolute;left:-60px;top:51px;box-sizing:border-box;width:30px;height:30px;border-radius:6px;background:var(--cu)}.wrap svg text{font-family:inherit}
-@media(prefers-reduced-motion:no-preference){.rail i{transform:scaleY(var(--p,1))}}
+
 @container (max-width:899px){.wrap{padding:0 18px 0 46px}.rail{left:12px;width:8px}.rail i{width:8px}.part::before{left:-43px;width:26px;height:26px;border-width:8px}.two,.three,.next{grid-template-columns:minmax(0,1fr)}.pic{max-width:520px}.next::before{left:-43px;width:26px;height:26px}.wrap.last .rail{bottom:178px}.flow{grid-template-columns:minmax(0,1fr)}.flow>svg{width:110px!important;margin:0 auto;transform:rotate(90deg)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:18px}.spec{grid-template-columns:minmax(0,1fr)}.spec dt{border:0;padding-bottom:0}.spec dd{padding-top:3px}}
 .ch{width:76px;height:64px;box-sizing:border-box;border:3px solid var(--cu);border-radius:6px;background:var(--bg);color:var(--ink);font:700 32px/1 Geist,Arial,sans-serif;text-align:center}
 </style>
@@ -104,7 +104,7 @@ em{font-style:normal;color:var(--ink);font-weight:600;padding-bottom:2px;backgro
 .spec{margin:0;border-top:3px solid var(--cu);font-size:18px;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr)}.spec dt,.spec dd{margin:0;padding:13px 0;border-bottom:1px solid var(--partline)}.spec dt{color:var(--cutext);font-weight:600}.spec dd u{text-decoration:none;color:var(--cu2)}
 .btn{min-height:48px;padding:0 20px;border:2px solid var(--cu);border-radius:5px;background:none;color:var(--ink);font:600 18px/1 Geist,"Helvetica Neue",Arial,sans-serif;cursor:pointer}.btn:hover{background:var(--cu);color:#013230}
 .next{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;padding:40px 0 70px}.next::before{content:"";position:absolute;left:-60px;top:51px;box-sizing:border-box;width:30px;height:30px;border-radius:6px;background:var(--cu)}.wrap svg text{font-family:inherit}
-@media(prefers-reduced-motion:no-preference){.rail i{transform:scaleY(var(--p,1))}}
+
 @container (max-width:899px){.wrap{padding:0 18px 0 46px}.rail{left:12px;width:8px}.rail i{width:8px}.part::before{left:-43px;width:26px;height:26px;border-width:8px}.two,.three,.next{grid-template-columns:minmax(0,1fr)}.pic{max-width:520px}.next::before{left:-43px;width:26px;height:26px}.wrap.last .rail{bottom:178px}.flow{grid-template-columns:minmax(0,1fr)}.flow>svg{width:110px!important;margin:0 auto;transform:rotate(90deg)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:18px}.spec{grid-template-columns:minmax(0,1fr)}.spec dt{border:0;padding-bottom:0}.spec dd{padding-top:3px}}
 .keys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:24px}.flip{transition:fill-opacity .12s}
 .apart{background:var(--alt);color:var(--altink);--ink:var(--altink);position:relative}.apart .rail{left:max(24px,calc((100% - 1140px)/2 + 24px));background:#cdc0a8}.stage{--s:min(330px,40cqh);--g:16cqh;--c:54cqh;--l:calc(50% - 60px);position:relative;overflow:hidden;height:100cqh;min-height:560px}
@@ -130,7 +130,7 @@ em{font-style:normal;color:var(--ink);font-weight:600;padding-bottom:2px;backgro
 .spec{margin:0;border-top:3px solid var(--cu);font-size:18px;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr)}.spec dt,.spec dd{margin:0;padding:13px 0;border-bottom:1px solid var(--partline)}.spec dt{color:var(--cutext);font-weight:600}.spec dd u{text-decoration:none;color:var(--cu2)}
 .btn{min-height:48px;padding:0 20px;border:2px solid var(--cu);border-radius:5px;background:none;color:var(--ink);font:600 18px/1 Geist,"Helvetica Neue",Arial,sans-serif;cursor:pointer}.btn:hover{background:var(--cu);color:#013230}
 .next{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;padding:40px 0 70px}.next::before{content:"";position:absolute;left:-60px;top:51px;box-sizing:border-box;width:30px;height:30px;border-radius:6px;background:var(--cu)}.wrap svg text{font-family:inherit}
-@media(prefers-reduced-motion:no-preference){.rail i{transform:scaleY(var(--p,1))}}
+
 @container (max-width:899px){.wrap{padding:0 18px 0 46px}.rail{left:12px;width:8px}.rail i{width:8px}.part::before{left:-43px;width:26px;height:26px;border-width:8px}.two,.three,.next{grid-template-columns:minmax(0,1fr)}.pic{max-width:520px}.next::before{left:-43px;width:26px;height:26px}.wrap.last .rail{bottom:178px}.flow{grid-template-columns:minmax(0,1fr)}.flow>svg{width:110px!important;margin:0 auto;transform:rotate(90deg)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:18px}.spec{grid-template-columns:minmax(0,1fr)}.spec dt{border:0;padding-bottom:0}.spec dd{padding-top:3px}}
 .sky{display:block;width:100%;height:auto;cursor:none;touch-action:pan-y}
 </style>
@@ -486,15 +486,30 @@ site.style.scrollPaddingTop = bar.offsetHeight + 'px'; // links and focus never 
 site.scrollTop = at * site.scrollHeight;
 const tall = page.offsetHeight; if (page.tall && line[page.id]) line[page.id] *= tall / page.tall; page.tall = tall;
 site.querySelectorAll('.s').forEach((e) => { if (e.offsetHeight) e.route = route(e); });
-draw();
+measure(); draw();
 }
 // A clock moves everything. The tip of the trace follows the middle of the screen while you scroll, up to a top speed,
-// and creeps on very slowly when you stop. Scrolling up pulls it back the same way. --p says how far the line is into each piece.
-const SLOW = 40, FAST = 1600, LOOPS = '.strip, .fly, .head, .beam, .dot, .spin', STEP = 4;
+// and creeps on very slowly when you stop. Scrolling up pulls it back the same way. Nothing on the page is measured while
+// it moves: sizes are read once, and each frame touches only the parts that are changing, so fast monitors keep up.
+const SLOW = 40, FAST = 1600, LOOPS = '.strip, .fly, .head, .beam, .dot, .spin', MOVES = '.dr, .sh, .pop, .far, .gauge, .car, .seg', STEP = 4;
 const line = { home: 480 }; // px down each page
 let last = 0, was = 0, back = false, push = 0, parked = '';
-const down = (el) => el.getBoundingClientRect().top / z + site.scrollTop;
-// Where the tip really is: for every few px of --p, its height in the section and how many px of trace that step draws.
+let secs = [], rails = [], loops = [], apart = null, view = 0, full = 0;
+function measure() {
+const top = site.scrollTop, spot = (el) => ({ el, top: el.getBoundingClientRect().top / z + top, h: el.offsetHeight });
+view = site.clientHeight; full = site.scrollHeight; parked = '';
+secs = [...page.querySelectorAll('.s')].map((el) => ({ ...spot(el), p: null, route: el.route, moves: [] }));
+rails = [...page.querySelectorAll('.rail')].map((el) => ({ ...spot(el), bar: el.firstElementChild }));
+const a = page.querySelector('.apart'); apart = a && { ...spot(a), open: a.open || 0 };
+loops = [];
+for (const anim of page.getAnimations({ subtree: true })) {
+const el = anim.effect.target, s = secs.find((x) => x.el.contains(el)); if (!s || !anim.animationName) continue;
+const css = getComputedStyle(el), num = (k, d) => { const v = parseFloat(css.getPropertyValue(k)); return isNaN(v) ? d : v; };
+if (el.matches(LOOPS)) loops.push({ anim, s, a: num('--a', -400) });
+else if (el.matches(MOVES)) s.moves.push({ anim, a: num('--a', 0), b: num('--b', 600), t: -1 });
+}
+}
+// Where the tip really is: for every few px of the line, its height in the section and how many px of trace that step draws.
 function route(s) {
 const art = s.querySelector('.art'), h = s.offsetHeight, rows = [];
 if (!art || document.body.clientWidth < 900) return null;
@@ -512,34 +527,33 @@ low = Math.max(low, q.y); rows.push([low, old ? Math.hypot(q.x - old.x, q.y - ol
 return rows;
 }
 function aim(y) { // how far the line must be for its tip to sit at this height
-for (const s of page.querySelectorAll('.s')) {
-const from = y - down(s);
-if (from < 0 || from >= s.offsetHeight || !s.route) continue;
-const k = s.route.findIndex((r) => r[0] >= from);
-return y - from + (k < 0 ? s.offsetHeight : k * STEP);
-}
-return y;
+const s = secs.find((s) => y >= s.top && y < s.top + s.h);
+if (!s?.route) return y;
+let lo = 0, hi = s.route.length; // first spot whose tip is that low
+while (lo < hi) { const m = lo + hi >> 1; if (s.route[m][0] >= y - s.top) hi = m; else lo = m + 1; }
+return s.top + Math.min(s.h, lo * STEP);
 }
 function pace(at) { // px of trace per px of line here, so the creep looks equally slow on long sideways runs
-for (const s of page.querySelectorAll('.s')) { const k = Math.floor((at - down(s)) / STEP); if (s.route?.[k]) return Math.max(1, s.route[k][1]); }
-return 1;
+const s = secs.find((s) => at >= s.top && at < s.top + s.h);
+return Math.max(1, s?.route?.[Math.floor((at - s.top) / STEP)]?.[1] || 1);
 }
 function draw() {
 const at = line[page.id] || 0;
-for (const el of page.querySelectorAll('.s, .rail')) {
-const p = at - down(el), h = el.offsetHeight;
-const v = el.matches('.s') ? Math.max(-400, Math.min(h + 400, p)).toFixed(1) : Math.max(0, Math.min(1, p / h)).toFixed(4);
-if (el.dataset.p !== v) { el.dataset.p = v; el.style.setProperty('--p', v); }
+for (const s of secs) {
+const p = Math.max(-400, Math.min(s.h + 400, at - s.top)); if (p === s.p) continue;
+s.p = s.el.p = p;
+for (const m of s.moves) { const t = Math.max(0, Math.min(1, (p - m.a) / (m.b - m.a))) * 1000; if (t !== m.t) m.anim.currentTime = m.t = t; }
 }
+if (!still.matches) for (const r of rails) r.bar.style.transform = `scaleY(${Math.max(0, Math.min(1, (at - r.top) / r.h)).toFixed(5)})`;
 }
 function tick(now) {
 requestAnimationFrame(tick);
-const dt = Math.min(.05, (now - last) / 1000), top = site.scrollTop, view = site.clientHeight; last = now;
+const dt = Math.min(.05, (now - last) / 1000), top = site.scrollTop; last = now;
 if (still.matches || !dt) return;
 const speed = Math.abs(top - was) / dt; if (top !== was) back = top < was; was = top;
 push += (Math.min(730, speed) - push) * Math.min(1, dt * (speed > push ? 8 : 2)); // hurries quickly, settles gently
-const hurry = 1 + push / 730 * 3, seenBy = (el, part) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top / z < view * part; };
-const old = line[page.id] || 0, end = Math.max(0, 1 - (site.scrollHeight - view - top) / 500); // near the end of a page it runs on to the finish
+const hurry = 1 + push / 730 * 3, seen = (s, part) => s.top + s.h > top && s.top < top + view * part;
+const old = line[page.id] || 0, end = Math.max(0, 1 - (full - view - top) / 500); // near the end of a page it runs on to the finish
 const mid = .5 + end * .5, rest = Math.max(.72, .95 - top / 400, mid), want = Math.max(page.id === 'home' ? 480 : 0, aim(top + view * mid)), stop = aim(top + view * rest), slow = SLOW / pace(old);
 const v = old < want ? Math.max(slow, Math.min(FAST, (want - old) * 7)) : slow;
 if (back && old > want) line[page.id] = Math.min(aim(top + view * .95), Math.max(want, old - Math.min(FAST, (old - want) * 7 + SLOW) * dt));
@@ -547,26 +561,26 @@ else if (old < stop) line[page.id] = Math.max(aim(top + view * .1), Math.min(sto
 if (old !== line[page.id] || top + ' ' + page.id !== parked) { parked = top + ' ' + page.id; draw(); }
 if (old <= want) back = false;
 const rate = Math.round(hurry * 2) / 2;
-for (const el of page.querySelectorAll(LOOPS)) {
-const a = el.getAnimations()[0], s = el.closest('.s'); if (!a) continue;
-const on = seenBy(s, 1) && +s.dataset.p > (parseFloat(el.style.getPropertyValue('--a')) || -400);
-if (!on) { if (a.playState !== 'paused') a.pause(); continue; }
-if (a.playState !== 'running') a.play();
-if (a.playbackRate !== rate) a.updatePlaybackRate(rate);
+for (const { anim, s, a } of loops) {
+if (!seen(s, 1) || s.p <= a) { if (anim.playState !== 'paused') anim.pause(); continue; }
+if (anim.playState !== 'running') anim.play();
+if (anim.playbackRate !== rate) anim.updatePlaybackRate(rate);
 }
-const apart = page.querySelector('.apart');
-if (apart && (apart.open || 0) < 1 && seenBy(apart, .45)) { apart.open = Math.min(1, (apart.open || 0) + dt * hurry / 6); apart.style.setProperty('--p', apart.open.toFixed(4)); }
+if (apart && apart.open < 1 && seen(apart, .45)) { apart.open = apart.el.open = Math.min(1, apart.open + dt * hurry / 6); apart.el.style.setProperty('--p', apart.open.toFixed(4)); }
 }
 requestAnimationFrame(tick);
 // Underlines draw themselves once the words are properly on screen.
 const lit = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('lit'); lit.unobserve(e.target); } }), { root: site, rootMargin: '0px 0px -12% 0px', threshold: .9 });
 site.querySelectorAll('em, .num').forEach((e) => lit.observe(e));
 addEventListener('resize', fit);
+const settle = () => { measure(); draw(); }, sizes = new ResizeObserver(settle); // pictures arriving can move things
+site.querySelectorAll('.page').forEach((e) => sizes.observe(e));
+still.addEventListener('change', settle);
 function show() {
 const id = location.hash.slice(1) || 'home', to = document.getElementById(id) || document.getElementById('home');
 const next = to.closest('.page'), same = next === page, jump = clicked;
 clicked = false; menu.setState({ menu: '' });
-if (!same) { seen[page.id] = site.scrollTop; page.hidden = true; next.hidden = false; page = next; parked = ''; next.querySelectorAll('.s').forEach((e) => { e.route ??= route(e); });
+if (!same) { seen[page.id] = site.scrollTop; page.hidden = true; next.hidden = false; page = next; parked = ''; next.querySelectorAll('.s').forEach((e) => { e.route ??= route(e); }); measure();
 for (const s of document.querySelectorAll('style[data-for]')) s.media = s.dataset.for === page.id ? 'all' : 'not all'; }
 let top = to === next ? 0 : site.scrollTop + (to.getBoundingClientRect().top - bar.getBoundingClientRect().bottom) / z;
 if (!jump && !same && to === next) top = seen[next.id] || 0; // going back returns to where you were
