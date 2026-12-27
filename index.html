@@ -519,7 +519,8 @@ let secs = [], rails = [], loops = [], alive = [], scenes = [], apart = null, vi
 function mover(el) {
 if (el.mover) return el.mover;
 const anim = el.getAnimations().find((a) => a.animationName); if (!anim) return null;
-const keys = anim.effect.getKeyframes(), text = keys.at(-1).transform.split(/-?\d+\.?\d*(?:e-?\d+)?/), steps = +(/steps\((\d+)/.exec(keys[0].easing) || [])[1] || 0;
+const keys = anim.effect.getKeyframes().map((k) => ({ ...k, transform: k.transform.replace(/translate\(([^,)]+)\)/, 'translate($1, 0px)') })), // a zero second value is left out, which would shift the numbers after it
+text = keys.at(-1).transform.split(/-?\d+\.?\d*(?:e-?\d+)?/), steps = +(/steps\((\d+)/.exec(keys[0].easing) || [])[1] || 0;
 const nums = keys.map((k) => (k.transform === 'none' ? [] : k.transform.match(/-?\d+\.?\d*(?:e-?\d+)?/g)).map(Number)); let was;
 el.style.animation = 'none';
 return el.mover = (t) => {
